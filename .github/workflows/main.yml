@@ -1,0 +1,25 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+    inputs:
+      auth_profile_id:
+        description: ID del perfil KeyAuth creado en el panel Railway
+        required: true
+        default: dm
+        type: string
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        env:
+          WQ_AUTH_API_URL: ${{ vars.WQ_AUTH_API_URL || secrets.WQ_AUTH_API_URL }}
+          WQ_AUTH_PROFILE_ID: ${{ inputs.auth_profile_id }}
+        run: |
+          chmod +x build.sh tests/*.sh
+          WQ_SKIP_PREFLIGHT=1 ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GIAN-XIT-ipa
+          path: GIAN XIT.ipa
