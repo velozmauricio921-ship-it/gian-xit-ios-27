@@ -5,7 +5,7 @@ on:
       auth_profile_id:
         description: ID del perfil KeyAuth creado en el panel Railway
         required: true
-        default: GIAN IOS 27
+        default: gian-ios-27
         type: string
 jobs:
   build:
